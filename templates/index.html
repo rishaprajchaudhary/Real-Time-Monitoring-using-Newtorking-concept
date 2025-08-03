@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Network Monitor</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Socket.IO -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌐 Network Monitor Dashboard</h1>
+            <div class="status-indicator">
+                <div class="status-dot" id="connectionStatus"></div>
+                <span id="connectionText">Connecting...</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Bandwidth Chart Card -->
+            <div class="card chart-card">
+                <div class="card-header">
+                    <h2>📊 Real-Time Bandwidth</h2>
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-color download"></div>
+                            <span>Download</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color upload"></div>
+                            <span>Upload</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="bandwidthChart"></canvas>
+                </div>
+                <div class="current-speeds">
+                    <div class="speed-item">
+                        <span class="speed-label">Download:</span>
+                        <span class="speed-value" id="currentDownload">0 KB/s</span>
+                    </div>
+                    <div class="speed-item">
+                        <span class="speed-label">Upload:</span>
+                        <span class="speed-value" id="currentUpload">0 KB/s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Traffic Overview Card -->
+            <div class="card overview-card">
+                <div class="card-header">
+                    <h2>📈 Traffic Overview</h2>
+                </div>
+                <div class="overview-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">⬇️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Downloaded</div>
+                            <div class="stat-value" id="totalReceived">0 MB</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">⬆️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Total Uploaded</div>
+                            <div class="stat-value" id="totalSent">0 MB</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Session Duration</div>
+                            <div class="stat-value" id="sessionTime">0m 0s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Overview Card -->
+            <div class="card overview-card">
+                <div class="card-header">
+                    <h2>💻 System Resources</h2>
+                </div>
+                <div class="overview-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">🧠</div>
+                        <div class="stat-content">
+                            <div class="stat-label">CPU Usage</div>
+                            <div class="stat-value" id="cpuUsage">0%</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">💾</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Memory Usage</div>
+                            <div class="stat-value" id="memoryUsage">0%</div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">💽</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Disk I/O</div>
+                            <div class="stat-value" id="diskIO">R: 0 B/s | W: 0 B/s</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Connections Card -->
+            <div class="card connections-card">
+                <div class="card-header">
+                    <h2>🔗 Active Connections</h2>
+                    <div class="connection-count">
+                        <span id="connectionCount">0</span> active
+                    </div>
+                </div>
+                <div class="connections-container">
+                    <div class="connections-header">
+                        <div class="connection-col">Process</div>
+                        <div class="connection-col">Local Address</div>
+                        <div class="connection-col">Remote Address</div>
+                        <div class="connection-col">Status</div>
+                    </div>
+                    <div class="connections-list" id="connectionsList">
+                        <!-- Connection rows will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
